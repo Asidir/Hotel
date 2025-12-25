@@ -12,6 +12,13 @@ spring:
     username: itcast
     password: 123321
     virtual-host: /hotel
+    listener:
+      simple:
+        acknowledge-mode: auto
+        retry:
+          enabled: true                # 开启消费者本地重试（业务逻辑报错时先本地重试，再Nack）
+          initial-interval: 1000ms
+          max-attempts: 3
 logging:
   level:
     cn.itcast: debug
