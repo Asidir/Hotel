@@ -33,7 +33,7 @@ public class MqConfig {
     }
 
     @Bean
-    public Binding deleteQueueBinding(TopicExchange topicExchange, Queue deleteQueue) {
+    public Binding deleteQueueBinding() {
         return BindingBuilder.bind(deleteQueue())
                 .to(topicExchange())
                 .with(MqConstants.HOTEL_DELETE_KEY);
